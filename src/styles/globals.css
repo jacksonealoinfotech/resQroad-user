@@ -1,0 +1,141 @@
+/* antd sits between Tailwind's base (preflight) and its utilities, so utilities win. */
+@layer theme, base, antd, components, utilities;
+
+@import 'tailwindcss';
+@import './variables.css';
+@import './theme.css';
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-brand: var(--color-primary);
+  --color-brand-hover: var(--color-primary-hover);
+  --color-brand-subtle: var(--color-primary-subtle);
+
+  --color-canvas: var(--color-bg-canvas);
+  --color-surface: var(--color-bg-surface);
+  --color-elevated: var(--color-bg-elevated);
+  --color-muted-surface: var(--color-bg-muted);
+
+  --color-ink: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+
+  --color-line: var(--color-border);
+  --color-line-strong: var(--color-border-strong);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* WCAG 2.2 AA Accessible Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Respect user motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Cards: tighter padding on phones, roomier from the small breakpoint up. */
+  .app-card {
+    min-width: 0;
+    border-radius: var(--radius-xl);
+  }
+  .app-card > .ant-card-head {
+    min-height: 52px;
+    padding: 0 var(--space-4);
+    font-size: 0.9375rem;
+  }
+  .app-card > .ant-card-body {
+    padding: var(--space-4);
+  }
+  @media (min-width: 640px) {
+    .app-card > .ant-card-head {
+      padding: 0 var(--space-6);
+    }
+    .app-card > .ant-card-body {
+      padding: var(--space-5) var(--space-6);
+    }
+  }
+  .app-card.app-card--flush > .ant-card-body {
+    padding: 0;
+  }
+
+  /* Long file names, URLs and ids must wrap instead of widening the page. */
+  .break-anywhere {
+    overflow-wrap: anywhere;
+  }
+
+  /* Modals use the full width on phones, with breathing room at the edges. */
+  @media (max-width: 639px) {
+    .ant-modal {
+      max-width: calc(100vw - 24px);
+      margin: 12px auto;
+    }
+    .ant-modal .ant-modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-2);
+    }
+    .ant-modal .ant-modal-footer > * {
+      margin-inline-start: 0 !important;
+    }
+    /* Range pickers open as a single, scrollable month on phones. */
+    .ant-picker-dropdown .ant-picker-panels {
+      flex-direction: column;
+    }
+  }
+}
+
+/* Skip to main content link for keyboard accessibility */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.skip-to-content:focus {
+  left: var(--space-4);
+  top: var(--space-4);
+}
